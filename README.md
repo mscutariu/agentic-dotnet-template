@@ -20,7 +20,7 @@ What you get:
    cd client && npm ci && npm test -- --watch=false && cd ..
    ```
 3. Edit `AGENTS.md` → *Product* and *Gotchas*. Run `node tools/sync-agent-config.mjs`.
-4. On GitHub: add a branch ruleset on `main` (required checks `agent-config`, `secrets`, `api`, `client`; 1 approval; resolve conversations), create labels `agent:t1`, `agent:t2`, `agent:t3`, enable Copilot code review.
+4. On GitHub: Settings → Rules → Rulesets → New ruleset → **Import a ruleset** → `.github/rulesets/main.json` (G5: PR + 1 approval, checks `agent-config`, `secrets`, `api`, `client`, admin bypass for solo repos). Create labels `agent:t1`, `agent:t2`, `agent:t3`; enable Copilot code review. Rulesets on private repos need GitHub Pro/Team.
 
 ## Prerequisites
 .NET SDK 10.0.100+, Node 22+, Docker (local SQL Server), Claude Code, Visual Studio 2026 with GitHub Copilot. Optional: gitleaks.
