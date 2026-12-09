@@ -1,0 +1,19 @@
+{
+  "version": 1,
+  "hooks": {
+    "PreToolUse": [
+      {
+        "type": "command",
+        "command": "node .claude/hooks/guard-paths.mjs --copilot",
+        "timeoutSec": 10
+      }
+    ],
+    "agentStop": [
+      {
+        "type": "command",
+        "command": "node .claude/hooks/stop-gate.mjs --copilot",
+        "timeoutSec": 600
+      }
+    ]
+  }
+}

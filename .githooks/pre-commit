@@ -1,0 +1,4 @@
+#!/bin/sh
+# Gate G3 (FRAMEWORK.md). Enable once per clone: git config core.hooksPath .githooks
+# Runs for every commit, human or agent, in every IDE. This is the backstop for Copilot in Visual Studio, which runs no agent hooks.
+exec node "$(git rev-parse --show-toplevel)/tools/pre-commit.mjs"

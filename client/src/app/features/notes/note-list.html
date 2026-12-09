@@ -1,0 +1,29 @@
+<h1>Notes</h1>
+
+@if (notes.isLoading()) {
+  <p role="status">Loading…</p>
+} @else if (notes.error()) {
+  <p role="alert">Could not load notes.</p>
+} @else if (notes.value().length === 0) {
+  <p>No notes yet.</p>
+} @else {
+  <table>
+    <caption class="visually-hidden">Notes for the current tenant</caption>
+    <thead>
+      <tr>
+        <th scope="col">Title</th>
+        <th scope="col">Body</th>
+        <th scope="col">Created</th>
+      </tr>
+    </thead>
+    <tbody>
+      @for (note of notes.value(); track note.id) {
+        <tr>
+          <td>{{ note.title }}</td>
+          <td>{{ note.body }}</td>
+          <td>{{ note.createdAt | date: 'medium' }}</td>
+        </tr>
+      }
+    </tbody>
+  </table>
+}
